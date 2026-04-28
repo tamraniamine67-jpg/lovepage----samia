@@ -14,87 +14,104 @@ body{
   justify-content:center;
   align-items:center;
   overflow:hidden;
-  background:linear-gradient(120deg,#ff9ecf,#ffe3f1,#ffc2df,#fff0f7);
-  background-size:300% 300%;
-  animation:bgMove 8s ease infinite;
+  background:radial-gradient(circle at top,#fff,#ffd6e8,#ff8fc7);
+}
+
+.bg{
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(circle at 20% 20%,rgba(255,255,255,.8),transparent 25%),
+    radial-gradient(circle at 80% 30%,rgba(255,0,120,.2),transparent 25%),
+    radial-gradient(circle at 50% 90%,rgba(255,255,255,.6),transparent 30%);
+  animation:bgMove 7s ease infinite alternate;
 }
 
 @keyframes bgMove{
-  0%{background-position:0% 50%}
-  50%{background-position:100% 50%}
-  100%{background-position:0% 50%}
+  from{transform:scale(1)}
+  to{transform:scale(1.08)}
 }
 
 .card{
-  width:90%;
-  max-width:500px;
-  padding:38px 25px;
+  width:92%;
+  max-width:430px;
+  padding:30px 20px;
   text-align:center;
-  border-radius:38px;
-  background:rgba(255,255,255,.84);
+  border-radius:35px;
+  background:rgba(255,255,255,.78);
   backdrop-filter:blur(18px);
-  box-shadow:0 25px 80px rgba(255,57,140,.35);
+  box-shadow:0 25px 80px rgba(255,0,120,.35);
   position:relative;
   z-index:5;
+  border:2px solid rgba(255,255,255,.7);
+  animation:cardIn .9s ease;
+}
+
+@keyframes cardIn{
+  from{opacity:0;transform:scale(.7) translateY(40px)}
+  to{opacity:1;transform:scale(1) translateY(0)}
 }
 
 .teddy{
-  font-size:120px;
-  animation:jump 2s infinite;
+  font-size:95px;
+  animation:teddy 2s infinite ease-in-out;
+  filter:drop-shadow(0 12px 20px rgba(255,0,120,.25));
 }
 
-@keyframes jump{
-  0%,100%{transform:translateY(0)}
-  50%{transform:translateY(-15px)}
+@keyframes teddy{
+  0%,100%{transform:translateY(0) rotate(-4deg)}
+  50%{transform:translateY(-12px) rotate(4deg)}
 }
 
 h1{
-  color:#ff177d;
-  font-size:32px;
-  margin:15px 0;
+  color:#ff006e;
+  font-size:25px;
+  margin:14px 0 5px;
 }
 
 .name{
-  font-size:26px;
-  color:#ff0066;
-  font-weight:bold;
-  height:35px;
+  font-size:20px;
+  font-weight:800;
+  color:#c9184a;
+  height:28px;
+  margin-bottom:18px;
 }
 
-.cursor{animation:blink .7s infinite}
-@keyframes blink{50%{opacity:0}}
-
 .buttons{
-  height:90px;
-  position:relative;
+  height:95px;
   display:flex;
   justify-content:center;
   align-items:center;
-  gap:20px;
+  gap:18px;
+  position:relative;
 }
 
 button{
+  padding:14px 28px;
   border:none;
-  padding:14px 34px;
-  border-radius:35px;
-  font-size:18px;
+  border-radius:40px;
+  font-size:17px;
+  font-weight:800;
   cursor:pointer;
-  transition:.3s;
+  transition:.25s ease;
 }
 
 #yesBtn{
-  background:linear-gradient(135deg,#ff2f86,#ff8ac8);
   color:white;
-  box-shadow:0 10px 25px rgba(255,47,134,.4);
+  background:linear-gradient(135deg,#ff006e,#ff70a6);
+  box-shadow:0 12px 25px rgba(255,0,110,.35);
 }
 
-#yesBtn:hover{transform:scale(1.15)}
+#yesBtn:hover{
+  transform:scale(1.12);
+}
 
 #noBtn{
-  position:absolute;
+  position:relative;
+  color:#ff006e;
   background:white;
-  color:#ff2f86;
-  border:2px solid #ff8ac8;
+  border:2px solid #ff70a6;
+  box-shadow:0 10px 22px rgba(255,0,110,.18);
 }
 
 #noBtn.run{
@@ -102,132 +119,104 @@ button{
 }
 
 #message{
-  margin-top:20px;
-  font-size:25px;
-  color:#ff0066;
-  font-weight:bold;
-  line-height:1.6;
   opacity:0;
-  transform:scale(.6);
-  transition:.6s ease;
+  transform:translateY(20px) scale(.8);
+  transition:.7s ease;
+  color:#ff006e;
+  font-size:18px;
+  font-weight:800;
+  line-height:1.8;
 }
 
 #message.show{
   opacity:1;
-  transform:scale(1);
+  transform:translateY(0) scale(1);
 }
 
 #smallMsg{
-  margin-top:16px;
-  font-size:30px;
-  font-weight:900;
-  color:#ff0055;
   opacity:0;
+  margin-top:12px;
+  color:#d0005b;
+  font-size:23px;
+  font-weight:900;
   transform:scale(.4);
   transition:.5s;
-  text-shadow:0 0 18px rgba(255,0,100,.45);
 }
 
 #smallMsg.show{
   opacity:1;
   transform:scale(1.15);
-  animation:popBosa .9s ease;
-}
-
-@keyframes popBosa{
-  0%{transform:scale(.2)}
-  60%{transform:scale(1.35)}
-  100%{transform:scale(1.15)}
 }
 
 .hide{display:none}
 
 .float{
-  position:absolute;
+  position:fixed;
   pointer-events:none;
   animation:floatUp linear infinite;
+  z-index:1;
 }
 
 @keyframes floatUp{
-  0%{transform:translateY(110vh);opacity:0}
-  20%{opacity:1}
-  100%{transform:translateY(-10vh);opacity:0}
+  0%{transform:translateY(110vh) rotate(0);opacity:0}
+  15%{opacity:1}
+  100%{transform:translateY(-15vh) rotate(360deg);opacity:0}
 }
 
 .confetti{
   position:fixed;
   top:-20px;
-  width:10px;
-  height:16px;
-  z-index:99;
+  width:9px;
+  height:15px;
+  z-index:50;
   animation:fall 3s linear forwards;
 }
 
 @keyframes fall{
-  0%{transform:translateY(0) rotate(0);opacity:1}
-  100%{transform:translateY(110vh) rotate(720deg);opacity:0}
+  to{transform:translateY(110vh) rotate(720deg);opacity:0}
+}
+
+.bigHeart{
+  position:fixed;
+  font-size:45px;
+  z-index:60;
+  pointer-events:none;
+  animation:boom 2.2s ease-out forwards;
+}
+
+@keyframes boom{
+  0%{transform:scale(.3);opacity:1}
+  100%{transform:translate(var(--x),var(--y)) scale(2);opacity:0}
 }
 
 .kiss{
   position:fixed;
-  font-size:55px;
-  z-index:120;
+  font-size:48px;
+  z-index:70;
   pointer-events:none;
   animation:kissFly 2s ease-out forwards;
 }
 
 @keyframes kissFly{
-  0%{opacity:1;transform:translate(0,0) scale(.4) rotate(-15deg)}
-  50%{opacity:1;transform:translate(60px,-120px) scale(1.4) rotate(15deg)}
-  100%{opacity:0;transform:translate(120px,-230px) scale(2) rotate(35deg)}
-}
-
-.bigHeart{
-  position:fixed;
-  font-size:60px;
-  z-index:110;
-  pointer-events:none;
-  animation:heartBoom 2.5s ease-out forwards;
-}
-
-@keyframes heartBoom{
-  0%{opacity:1;transform:translate(0,0) scale(.3)}
-  100%{opacity:0;transform:translate(var(--x),var(--y)) scale(2.2) rotate(360deg)}
+  0%{transform:scale(.3);opacity:1}
+  100%{transform:translate(120px,-220px) scale(2);opacity:0}
 }
 
 @media(max-width:480px){
-  .card{
-    width:95%;
-    padding:25px 15px;
-    border-radius:28px;
-  }
-
-  .teddy{font-size:85px}
-
-  h1{font-size:23px}
-
-  .name{
-    font-size:21px;
-    height:30px;
-  }
-
-  button{
-    font-size:15px;
-    padding:11px 24px;
-  }
-
-  #message{font-size:19px}
-
-  #smallMsg{font-size:22px}
-
-  .kiss{font-size:42px}
-
-  .bigHeart{font-size:45px}
+  .card{width:94%;padding:25px 14px}
+  .teddy{font-size:82px}
+  h1{font-size:22px}
+  .name{font-size:18px}
+  button{font-size:15px;padding:12px 22px}
+  #message{font-size:16px}
+  #smallMsg{font-size:20px}
 }
 </style>
 </head>
 
 <body>
+
+<div class="bg"></div>
 
 <div class="card">
   <div class="teddy" id="teddy">🧸</div>
@@ -235,7 +224,7 @@ button{
   <h1 id="title">WASH KATBGHINI?</h1>
 
   <div class="name" id="nameBox">
-    <span id="typed"></span><span class="cursor">|</span>
+    <span id="typed"></span>
   </div>
 
   <div class="buttons" id="buttonsBox">
@@ -244,10 +233,13 @@ button{
   </div>
 
   <p id="message">
-    SAMIA 💖<br>
-    TANA KANBAGHIK BZZEF 💕<br>
+    SAMIA 💖<br><br>
+    KANBAGHIK BZZEF 💕<br>
     KANMOUT 3LIK 😘<br>
-    KANSTANAK DIMA 💋
+    KANHMA9 3LIK ❤️<br><br>
+    A LKBIDA DYALI 💖<br>
+    LAH YKHALIK LIA DIMA<br>
+    DNYA W AKHIRA 🤍✨
   </p>
 
   <p id="smallMsg">HADI BOSA KBIRA LIK YA SAMIA 😘💋💖</p>
@@ -265,13 +257,16 @@ const buttonsBox=document.getElementById("buttonsBox");
 const teddy=document.getElementById("teddy");
 
 const noWords=[
-  "LA 😭","NO 😆","NON 😂","NEIN 😭",
-  "لا 😭","不 😆","いいえ 😂","아니 😭",
-  "NO WAY 💔","TRY AH 💗","مستحيل 😭"
+  "LA 😭","NO 😆","NON 😂","NEIN 😭","NOPE 😜",
+  "لا 😭","مستحيل 😭","لاااا 😂",
+  "不 😆","不要 😭","いいえ 😂","いや 😭",
+  "아니 😭","싫어 😂","NO WAY 💔",
+  "TRY AH 💗","Jamais 😂","Nunca 😭",
+  "Нет 😆","Hayır 😭","Nein nein 😂"
 ];
 
-const colors=["#ff2f86","#ff8ac8","#ffd166","#ffffff","#c77dff","#ff006e"];
-const floatIcons=["💗","💕","💖","💘","💝","✨","🌸"];
+const icons=["💗","💕","💖","💘","💝","✨","🌸","💋"];
+const colors=["#ff006e","#ff70a6","#ffd166","#ffffff","#c77dff","#ffb3c6"];
 
 let text="For Samia 💌";
 let i=0;
@@ -280,20 +275,20 @@ function type(){
   if(i<text.length){
     typed.textContent+=text[i];
     i++;
-    setTimeout(type,100);
+    setTimeout(type,95);
   }
 }
 type();
 
-for(let j=0;j<45;j++){
-  const el=document.createElement("div");
-  el.className="float";
-  el.textContent=floatIcons[Math.floor(Math.random()*floatIcons.length)];
-  el.style.left=Math.random()*100+"vw";
-  el.style.fontSize=(18+Math.random()*24)+"px";
-  el.style.animationDuration=(5+Math.random()*6)+"s";
-  el.style.animationDelay=(Math.random()*5)+"s";
-  document.body.appendChild(el);
+for(let j=0;j<55;j++){
+  const f=document.createElement("div");
+  f.className="float";
+  f.textContent=icons[Math.floor(Math.random()*icons.length)];
+  f.style.left=Math.random()*100+"vw";
+  f.style.fontSize=(16+Math.random()*26)+"px";
+  f.style.animationDuration=(5+Math.random()*7)+"s";
+  f.style.animationDelay=(Math.random()*5)+"s";
+  document.body.appendChild(f);
 }
 
 yesBtn.onclick=()=>{
@@ -304,47 +299,57 @@ yesBtn.onclick=()=>{
   nameBox.classList.add("hide");
 
   teddy.textContent="🧸😘";
-
   message.classList.add("show");
   smallMsg.classList.add("show");
 
-  launchConfetti();
-  teddyKiss();
+  confetti();
   bigHearts();
-
-  setInterval(teddyKiss,1200);
-  setInterval(bigHearts,1500);
+  teddyKiss();
 };
 
 function moveNo(){
-  const card=document.querySelector(".card");
-  const rect=card.getBoundingClientRect();
+  const box=buttonsBox.getBoundingClientRect();
+  noBtn.style.position="absolute";
 
-  const x=Math.random()*(rect.width-150);
-  const y=Math.random()*80;
+  const x=Math.random()*(box.width-110);
+  const y=Math.random()*70;
 
   noBtn.style.left=x+"px";
   noBtn.style.top=y+"px";
   noBtn.textContent=noWords[Math.floor(Math.random()*noWords.length)];
   noBtn.classList.add("run");
 
-  setTimeout(()=>noBtn.classList.remove("run"),300);
+  setTimeout(()=>noBtn.classList.remove("run"),250);
 }
 
 noBtn.addEventListener("mouseover",moveNo);
 noBtn.addEventListener("click",moveNo);
 noBtn.addEventListener("touchstart",moveNo);
 
-function launchConfetti(){
-  for(let k=0;k<160;k++){
+function confetti(){
+  for(let k=0;k<140;k++){
     const c=document.createElement("div");
     c.className="confetti";
     c.style.left=Math.random()*100+"vw";
     c.style.background=colors[Math.floor(Math.random()*colors.length)];
     c.style.animationDuration=(2+Math.random()*2)+"s";
-    c.style.animationDelay=(Math.random()*0.7)+"s";
+    c.style.animationDelay=(Math.random()*.5)+"s";
     document.body.appendChild(c);
-    setTimeout(()=>c.remove(),4200);
+    setTimeout(()=>c.remove(),4000);
+  }
+}
+
+function bigHearts(){
+  for(let h=0;h<18;h++){
+    const heart=document.createElement("div");
+    heart.className="bigHeart";
+    heart.textContent=["💖","💗","💕","💘"][Math.floor(Math.random()*4)];
+    heart.style.left="50%";
+    heart.style.top="50%";
+    heart.style.setProperty("--x",(Math.random()*600-300)+"px");
+    heart.style.setProperty("--y",(Math.random()*-500-60)+"px");
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),2300);
   }
 }
 
@@ -356,21 +361,7 @@ function teddyKiss(){
   kiss.style.left=(rect.left+rect.width/2)+"px";
   kiss.style.top=(rect.top+rect.height/2)+"px";
   document.body.appendChild(kiss);
-  setTimeout(()=>kiss.remove(),2200);
-}
-
-function bigHearts(){
-  for(let h=0;h<12;h++){
-    const heart=document.createElement("div");
-    heart.className="bigHeart";
-    heart.textContent=["💖","💗","💕","💘"][Math.floor(Math.random()*4)];
-    heart.style.left=(window.innerWidth/2)+"px";
-    heart.style.top=(window.innerHeight/2)+"px";
-    heart.style.setProperty("--x",(Math.random()*700-350)+"px");
-    heart.style.setProperty("--y",(Math.random()*-520-80)+"px");
-    document.body.appendChild(heart);
-    setTimeout(()=>heart.remove(),2500);
-  }
+  setTimeout(()=>kiss.remove(),2000);
 }
 </script>
 
